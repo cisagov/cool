@@ -20,10 +20,10 @@ flowchart TB
         end
 
         subgraph static["Static OU"]
-            tfacct["Terraform<br/>S3 state backend"]
+            tfacct["Terraform<br/>S3 state backend · Lambda packages"]
             users["Users<br/>IAM users assume roles everywhere"]
             dns["DNS<br/>Route53 · certificate bucket"]
-            images["Images<br/>Packer AMIs · Parameter Store"]
+            images["Images<br/>Packer AMIs · Parameter Store · EC2 reaper"]
             ss["Shared Services<br/>VPC · TGW · FreeIPA · OpenVPN"]
         end
 
@@ -84,7 +84,7 @@ Work through these pages in order.  Each page lists its own prerequisites and en
 | 1 | [Prepare Your Workstation](Prepare-Your-Workstation.md) | Local tooling, cloned repos, a private tfvars repo skeleton, and a working AWS credentials layout. |
 | 2 | [Set Up the Management Account](Set-Up-the-Management-Account.md) | Control Tower landing zone, `Static`/`Dynamic` OUs, five Static member accounts, IAM Identity Center users, RAM sharing enabled. |
 | 3 | [Bootstrap the Terraform Backend](Bootstrap-the-Terraform-Backend.md) | The `Terraform` account holds the S3 state bucket that every other Terraform root uses. |
-| 4 | [Bootstrap the Core Accounts](Bootstrap-the-Core-Accounts.md) | `Users`, management, `Audit`, `DNS`, `Images`, `Log Archive`, and `Shared Services` accounts each have a `ProvisionAccount` role and baseline resources. |
+| 4 | [Bootstrap the Core Accounts](Bootstrap-the-Core-Accounts.md) | `Users`, management, `Audit`, `DNS`, `Images`, `Log Archive`, and `Shared Services` accounts each have a `ProvisionAccount` role and baseline resources, plus organization-wide SCPs, the DNS public zone and certificate bucket, Parameter Store roles, and the EC2 reaper. |
 | 5 | [Build the Base AMIs](Build-the-Base-AMIs.md) | Encrypted FreeIPA, OpenVPN, Guacamole, and Samba AMIs exist in the `Images` account and are shared to the accounts that need them. |
 | 6 | [Deploy Shared Services](Deploy-Shared-Services.md) | Shared Services VPC + Transit Gateway, a three-node FreeIPA cluster, TLS certificates, and an OpenVPN gateway. |
 | 7 | [Provision the First Assessment Environment](Provision-the-First-Assessment-Environment.md) | An `env0` account in the `Dynamic` OU running Guacamole and joined to FreeIPA — the smoke test that the whole platform works. |
@@ -122,9 +122,13 @@ All of these are public.  If you are not part of CISA, fork the ones marked ✎ 
 | Repository | Purpose | Fork? |
 |---|---|---|
 | [cisagov/cool-accounts](https://github.com/cisagov/cool-accounts) | Per-account baseline (ProvisionAccount role, alarms, session manager) for every core account. | |
+| [cisagov/disable-inactive-iam-users-lambda](https://github.com/cisagov/disable-inactive-iam-users-lambda) | Lambda, deployed by `cool-accounts` in every account it bootstraps, that disables IAM users after a period of inactivity. | |
 | [cisagov/provision-aws-account](https://github.com/cisagov/provision-aws-account) | Creates member accounts via Control Tower Account Factory. | |
 | [cisagov/cool-configure-aws-account](https://github.com/cisagov/cool-configure-aws-account) | Assigns Identity Center permission sets and requests service-quota increases per account. | |
+| [cisagov/cool-master-org-policies](https://github.com/cisagov/cool-master-org-policies) | Organization-wide policies, such as service control policies (SCPs), attached to the organization root. | |
 | [cisagov/cool-images-parameterstore](https://github.com/cisagov/cool-images-parameterstore) | Parameter Store access roles in the Images account. | |
+| [cisagov/cool-images-ec2-reaper](https://github.com/cisagov/cool-images-ec2-reaper) | Deploys the EC2 reaper Lambda on a schedule in the Images account. | |
+| [cisagov/ec2-reaper-lambda](https://github.com/cisagov/ec2-reaper-lambda) | Lambda that terminates instances older than a configurable maximum age, such as those left behind by failed Packer builds. | |
 | [cisagov/cool-dns-certboto](https://github.com/cisagov/cool-dns-certboto) | Certificate S3 bucket + roles in the DNS account. | |
 | [cisagov/cool-dns-cyber.dhs.gov](https://github.com/cisagov/cool-dns-cyber.dhs.gov) | Public Route 53 zone for `<cool_domain>`. | ✎ |
 | [cisagov/cool-sharedservices-networking](https://github.com/cisagov/cool-sharedservices-networking) | Shared Services VPC, subnets, and Transit Gateway. | |

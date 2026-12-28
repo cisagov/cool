@@ -126,6 +126,7 @@ Notes:
 
 * `freeipa-server-packer` and `openvpn-packer` accept `-var cdm_enabled=false` (default) to skip the CDM/Nessus/CrowdStrike agents entirely.  If you *do* enable CDM you must also pass `-var build_bucket=<third_party_bucket_prefix>-<workspace>` and pre-stage the vendor installers there.
 * Builds run a temporary EC2 instance in the `Images` account and take 10–30 minutes each.  You can run several in parallel from separate terminals.
+* The EC2 reaper from [Bootstrap the Core Accounts](Bootstrap-the-Core-Accounts.md#images-ec2-reaper) terminates any instance in the `Images` account that is older than its maximum age, including a build instance that Packer leaves running (for example, with `-on-error=abort`).  To keep a build instance for debugging, enable termination protection on it.
 * On success Packer prints the new AMI ID; it is also visible in the `Images` account EC2 console under **AMIs**.
 
 ## Share the image to consuming accounts ##

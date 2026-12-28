@@ -124,7 +124,7 @@ The very short version:
 
 | Layer | Key repositories |
 | --- | --- |
-| AWS account foundation | [`cool-accounts`](https://github.com/cisagov/cool-accounts), [`provision-aws-account`](https://github.com/cisagov/provision-aws-account), [`cool-configure-aws-account`](https://github.com/cisagov/cool-configure-aws-account) |
+| AWS account foundation | [`cool-accounts`](https://github.com/cisagov/cool-accounts), [`provision-aws-account`](https://github.com/cisagov/provision-aws-account), [`cool-configure-aws-account`](https://github.com/cisagov/cool-configure-aws-account), [`cool-master-org-policies`](https://github.com/cisagov/cool-master-org-policies) |
 | Shared services | [`cool-sharedservices-networking`](https://github.com/cisagov/cool-sharedservices-networking), [`cool-sharedservices-freeipa`](https://github.com/cisagov/cool-sharedservices-freeipa), [`cool-sharedservices-openvpn`](https://github.com/cisagov/cool-sharedservices-openvpn) |
 | Assessment environments | [`cool-assessment-terraform`](https://github.com/cisagov/cool-assessment-terraform) |
 | Golden images (AMIs) | [`guacamole-packer`](https://github.com/cisagov/guacamole-packer), [`kali-packer`](https://github.com/cisagov/kali-packer), [`openvpn-packer`](https://github.com/cisagov/openvpn-packer), [`freeipa-server-packer`](https://github.com/cisagov/freeipa-server-packer), … |
